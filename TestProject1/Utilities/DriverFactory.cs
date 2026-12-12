@@ -40,7 +40,12 @@ namespace TestProject1.Utilities
         private static IWebDriver CreateChrome(bool headless)
         {
             var options = new ChromeOptions();
-            if (headless) options.AddArgument("--headless=new");
+            if (headless)
+            {
+                options.AddArgument("--headless=new");
+                options.AddArgument("--no-sandbox");
+                options.AddArgument("--disable-dev-shm-usage");
+            }
             return new ChromeDriver(options);
         }
 

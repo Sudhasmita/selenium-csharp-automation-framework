@@ -1,0 +1,31 @@
+trigger:
+  - master
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: UseDotNet@2
+    inputs:
+      packageType: sdk
+      version: 8.0.x
+
+  - script: >
+      dotnet test TestProject1/TestProject1.csproj
+      --logger "trx;LogFileName=results.trx"
+      --results-directory $(Agent.TempDirectory)/results
+    displayName: Run tests
+    env:
+      HEADLESS: 'true'
+
+  - task: PublishTestResults@2
+    condition: always()
+    inputs:
+      testResultsFormat: VSTest
+      testResultsFiles: '$(Agent.TempDirectory)/results/*.trx'
+
+  - task: PublishPipelineArtifact@1
+    condition: always()
+    inputs:
+      targetPath: TestProject1/bin/Debug/net8.0/Reports
+      artifact: ExtentReport

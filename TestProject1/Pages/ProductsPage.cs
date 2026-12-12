@@ -1,6 +1,7 @@
 ﻿using OpenQA.Selenium;
-using TestProject1.Utilities;
 using OpenQA.Selenium.Support.UI;
+using TestProject1.Locators;
+using TestProject1.Utilities;
 
 namespace TestProject1.Pages
 {
@@ -8,9 +9,6 @@ namespace TestProject1.Pages
     {
         private readonly IWebDriver driver;
         private readonly WebDriverWait wait;
-
-        private readonly By backpackAddButton = By.Id("add-to-cart-sauce-labs-backpack");
-        private readonly By cartBadge = By.ClassName("shopping_cart_badge");
 
         public ProductsPage(IWebDriver driver)
         {
@@ -20,14 +18,14 @@ namespace TestProject1.Pages
 
         public void AddBackpackToCart()
         {
-            wait.Until(d => d.FindElement(backpackAddButton).Displayed);
-            driver.FindElement(backpackAddButton).Click();
+            wait.Until(d => d.FindElement(ProductsPageLocators.BackpackAddButton).Displayed);
+            driver.FindElement(ProductsPageLocators.BackpackAddButton).Click();
         }
 
         public string GetCartCount()
         {
-            wait.Until(d => d.FindElement(cartBadge).Displayed);
-            return driver.FindElement(cartBadge).Text;
+            wait.Until(d => d.FindElement(ProductsPageLocators.CartBadge).Displayed);
+            return driver.FindElement(ProductsPageLocators.CartBadge).Text;
         }
     }
 }
